@@ -41,7 +41,7 @@
   "scripts": {
     "build": "tsc",
     "dev": "tsc --watch",
-    "test": "npm run build && node --test test/",
+    "test": "npm run build && node --test",
     "play": "npm --prefix playground run dev",
     "play:build": "npm run build && npm --prefix playground run build"
   },

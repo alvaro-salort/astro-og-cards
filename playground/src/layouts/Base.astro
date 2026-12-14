@@ -1,0 +1,59 @@
+---
+import OgHead from 'astro-og-cards/component.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  keywords?: string;
+  /** Set to false on routes the integration excludes, such as 404. */
+  og?: boolean;
+  /** Markdown pages hand their frontmatter to this layout as a prop. */
+  frontmatter?: { title?: string; description?: string; keywords?: string };
+}
+
+const frontmatter = Astro.props.frontmatter ?? {};
+const title = Astro.props.title ?? frontmatter.title ?? 'Untitled';
+const description = Astro.props.description ?? frontmatter.description;
+const keywords = Astro.props.keywords ?? frontmatter.keywords;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    {keywords && <meta name="keywords" content={keywords} />}
+    {Astro.props.og !== false && <OgHead title={title} description={description} />}
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/blog/hello-world">Blog</a>
+      </nav>
+      <slot />
+    </main>
+  </body>
+</html>
+
+<style>
+  main {
+    margin: 0 auto;
+    max-width: 42rem;
+    padding: 3rem 1.5rem;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    line-height: 1.6;
+  }
+  nav {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+  footer {
+    margin-top: 4rem;
+    opacity: 0.6;
+    font-size: 0.875rem;
+  }
+</style>

@@ -1,0 +1,62 @@
+{
+  "name": "astro-og-cards",
+  "version": "0.1.0",
+  "description": "Zero-browser, offline build-time Open Graph image generator for Astro with 12 built-in themes. Powered by Satori and resvg.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Alvaro Salort",
+  "homepage": "https://github.com/alvaro-salort/astro-og-cards#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alvaro-salort/astro-og-cards.git"
+  },
+  "bugs": {
+    "url": "https://github.com/alvaro-salort/astro-og-cards/issues"
+  },
+  "keywords": [
+    "astro",
+    "astro-integration",
+    "og-image",
+    "open-graph",
+    "social-cards",
+    "twitter-cards",
+    "satori",
+    "resvg",
+    "seo",
+    "static-site-generator"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./component.astro": "./src/component.astro"
+  },
+  "files": [
+    "dist",
+    "src/component.astro",
+    "fonts",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "npm run build && node --test test/",
+    "play": "npm --prefix playground run dev",
+    "play:build": "npm run build && npm --prefix playground run build"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "satori": "^0.65.0"
+  },
+  "peerDependencies": {
+    "astro": "^5.0.0 || ^6.0.0 || ^7.0.0"
+  },
+  "devDependencies": {
+    "@fontsource/inter": "^5.2.5",
+    "@fontsource/jetbrains-mono": "^5.2.5",
+    "@types/node": "^24.0.0",
+    "astro": "^7.5.1",
+    "typescript": "^5.9.0"
+  }
+}
